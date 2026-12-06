@@ -1,39 +1,45 @@
 #include <iostream>
 using namespace std;
 
-int potenciarecursividad(int base, int exponente)
+/*Ejercicio N°1
+Implemente una función para potencias enteras con recursividad. Definición
+recursiva para elevar un número a una potencia: Un número elevado a la potencia
+cero produce la unidad; la potencia de un número se obtiene multiplicándolo por
+sí mismo elevando a la potencia menos uno. Por ejemplo:
+3^2=3*(3^1)=3*[3*(3^0)]=3*(3*1)=9*/
+
+int recursiva_potencia(int ba,int ex){
+
+if (ex == 0)
 {
-
-    int resultado;
-
-    if (exponente == 0)
-    {
-        return 1;
-    }
-    else
-    {
-
-        resultado = base * potenciarecursividad(base, exponente - 1);
-
-        return resultado;
-    }
+    return 1;
+}else{
+    return ba*recursiva_potencia(ba,ex-1);
+    
 }
 
-int main()
-{
 
-    cout << "Ejercicio 1" << endl;
-    int ba;
-    int ex;
-    int resultado;
-    cout << "Ingrese un numero " << endl;
-    cin >> ba;
-    cout << "ingrese hasta que expoenente quiere la recursividad " << endl;
-    cin >> ex;
+}
 
-    resultado = potenciarecursividad(ba, ex);
+int main(){
 
-    cout << "Resultado " << resultado << endl;
+    int exponente = 0;
+    int base = 0;
 
-    return 0;
+    cout<<"Elija una base para iniciar la recursividad: ";
+    cin>>base;
+
+    cout<<endl;
+
+    cout<<"Elija un exponente: ";
+    cin>>exponente;
+
+
+
+
+
+cout<<"El resultado es "<<recursiva_potencia(base,exponente)<<endl;
+
+
+
 }

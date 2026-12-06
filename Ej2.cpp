@@ -1,39 +1,37 @@
 #include <iostream>
 using namespace std;
 
-int sumarecursiva(int a)
-{
-    int suma_anterior;
-
-    if (a == 1)
+void mostrar_operacion(int n){
+    if (n==1)
     {
-        cout<<"1";  //para imprimirlo por defecto
-        return 1;
+        cout<< 1;
+    }else{
+      mostrar_operacion(n-1);
+      cout<<" + "<< n;
     }
-    else
-    {
-
-        suma_anterior=sumarecursiva(a-1);   C
-
-        cout<<" + "<<a;
-
-        return suma_anterior + a;
-        
-    }
+    
 }
 
-int main()
+int resultado_operacion(int r){
+if (r==1)
 {
-    int su;
-    int resultado;
-    cout << "Ejercicio 2 " << endl;
+    return 1;
+}else{
+    return r+resultado_operacion(r-1);
+}
 
-    cout << "Ingrese un numero " << endl;
-    cin >> su;
-    cout<<"El proceso de la suma es ";
-    resultado = sumarecursiva(su);
+}
 
-    cout << "El resultado de la suma es " <<resultado<< endl;
+int main(){
+    int n=0;
+    cout<<"Elija un numero natural: ";
+    cin>>n;
 
-    return 0;
+    cout<<"El proceso fue asi ";
+    mostrar_operacion(n);
+    cout<<endl;
+
+    cout<<"y el resultado es: "<<resultado_operacion(n);
+
+
 }
